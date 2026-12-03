@@ -19,6 +19,10 @@ Copia literal: commit 20527939e00b9ebc063a0024210e6f9df663d989 (desde el 2026-10
 de abajo procede del commit 7bf47257f563fa0942a0b73d820191a125be92a2, el que se copió primero.
 Copyright (C) 2026 la autora de Polaris, que opera bajo el nombre «Beyond the Protocol».
 Licencia: GNU AGPL-3.0-or-later.
+Cambio a la copia (AGPL-3.0 §5a): desde el 2026-12-02 omite, a petición de su autor,
+tools/caso_publico.py, tests/test_caso_publico.py, tests/test_biomarcadores_vhio.py y
+tests/mutantes/biomarcadores.json (polaris/ADOPTADO.txt, entradas `omit`;
+docs/polaris-divergencias.md §20).
 
 Ficheros de EMMA con código de Polaris ADAPTADO a mano (procede del commit
 7bf47257f563fa0942a0b73d820191a125be92a2, el que se copió primero). Cada uno lo declara en su

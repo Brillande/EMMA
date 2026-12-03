@@ -51,6 +51,7 @@ class Adopted:
     tests: bool = False
     named_tests: list[str] = field(default_factory=list)
     cards: bool = False
+    omit: list[str] = field(default_factory=list)
 
 
 def read_list() -> Adopted:
@@ -78,6 +79,8 @@ def read_list() -> Adopted:
             adopted.named_tests.append(value)
         elif kind == "fichas" and value == "auto":
             adopted.cards = True
+        elif kind == "omit":
+            adopted.omit.append(value)
         else:
             raise SystemExit(f"ADOPTADO.txt: entrada desconocida {line!r}")
     if not adopted.commit:
@@ -221,6 +224,14 @@ def files_of(source: Path, adopted: Adopted) -> tuple[list[Path], set[str], list
         out.extend(test_support(source, tests, modules))
     if adopted.cards:
         out.extend(cards_for(source, out))
+    # `omit`: retirado de la copia a petición del autor de Polaris. Ni el cierre de imports, ni
+    # `tests auto`, ni las campañas de mutantes lo vuelven a traer en una sincronización futura.
+    omitted = set(adopted.omit)
+    unknown = omitted - {path.as_posix() for path in out}
+    if unknown:
+        raise SystemExit(f"ADOPTADO.txt omite lo que no se copiaría: {sorted(unknown)}")
+    out = [path for path in out if path.as_posix() not in omitted]
+    tests = [name for name in tests if f"tests/{name}" not in omitted]
     return out, modules, tests
 
 

@@ -261,10 +261,17 @@ POLARIS_THIRD_PARTY = {
 def test_the_copy_names_no_third_party_library_nobody_reviewed() -> None:
     tools = REPO / "polaris" / "tools"
     local = {path.stem for path in tools.glob("*.py")}
+    # Herramientas de Polaris retiradas de la copia a petición de su autor (`omit` en
+    # `polaris/ADOPTADO.txt`): quien las importa lo hace dentro de un `try` y falla cerrado, y no
+    # son una biblioteca de terceros.
+    adopted = (REPO / "polaris" / "ADOPTADO.txt").read_text(encoding="utf-8").splitlines()
+    withdrawn = {
+        Path(line.split()[1]).stem for line in adopted if line.startswith("omit tools/")
+    }
     named: set[str] = set()
     for path in tools.glob("*.py"):
         named |= {name.split(".")[0] for name in freeze.imported_names(path.read_text("utf-8"))}
-    third_party = named - local - set(sys.stdlib_module_names)
+    third_party = named - local - withdrawn - set(sys.stdlib_module_names)
     # `fcntl` y `resource` son de la biblioteca estándar de Unix: Python los cuenta también aquí.
     assert third_party == POLARIS_THIRD_PARTY
 

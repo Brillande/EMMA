@@ -78,6 +78,20 @@ def test_every_copied_file_matches_the_manifest() -> None:
     assert not changed, f"cambiados o ausentes (decidir y anotar en CAMBIOS.json): {changed}"
 
 
+def omitted() -> list[str]:
+    adopted = (POLARIS / "ADOPTADO.txt").read_text(encoding="utf-8")
+    return [line.split()[1] for line in adopted.splitlines() if line.startswith("omit ")]
+
+
+def test_what_the_polaris_author_asked_to_withdraw_stays_out() -> None:
+    """Lo retirado a petición del autor de Polaris (2026-12-02) no vuelve: ni en disco ni en el
+    manifiesto, aunque una sincronización futura lo arrastre por imports o por `tests auto`."""
+    withdrawn = omitted()
+    assert withdrawn, "ADOPTADO.txt ya no declara lo retirado (`omit`)"
+    back = [path for path in withdrawn if (POLARIS / path).exists() or path in manifest()]
+    assert not back, f"retirado a petición del autor y otra vez en la copia: {back}"
+
+
 def test_nothing_lives_in_the_copy_that_polaris_did_not_ship() -> None:
     present, _ = copy_tree()
     extra = present - EMMA_FILES - set(manifest())

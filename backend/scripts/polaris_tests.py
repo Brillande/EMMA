@@ -107,11 +107,6 @@ CAUSES: dict[str, tuple[str, str]] = {
         "«origen: sesión local» a la alerta, que ya no es idéntica al texto crudo, y el aviso de "
         "«hay un borrador esperando» cuenta como entrega; 78 de 80 bien",
     ),
-    "test_caso_publico": (
-        NOT_COPIED,
-        "la marca `.espejo-publico`: la copia sale del espejo público, donde el léxico vetado "
-        "llega reescrito, y sin la marca la prueba no se salta el caso que ya no tiene qué cazar",
-    ),
     "test_cerebro_enlace": (WINDOWS, _SYMLINK),
     "test_clinico_guard": (NOT_COPIED, _HOOKS + ": sin `clinico_guard.py` todo sale denegado"),
     "test_codigo_rojo_excepciones": (NOT_COPIED, "`tools/config/` (excepciones de código rojo)"),
@@ -224,16 +219,16 @@ CAUSES: dict[str, tuple[str, str]] = {
     ),
     "test_web_lint": (
         NOT_COPIED,
-        "la marca `.espejo-publico` (como `test_caso_publico`): «ingeniera» es el léxico de marca "
-        "ya reescrito y no hay qué cazar",
+        "la marca `.espejo-publico`: la copia sale del espejo público, donde el léxico vetado "
+        "llega reescrito («ingeniera» es el léxico de marca ya reescrito), y no hay qué cazar",
     ),
 }
 
 # Campañas de mutantes que no pueden correr: su prueba ya está en rojo sin mutar.
 CAMPAIGN_CAUSES: dict[str, str] = {
     "caso_publico.json": (
-        "no corre: `test_caso_publico` ya está en rojo sin mutar, por la marca `.espejo-publico` "
-        "que la copia no trae"
+        "no corre: su herramienta y su prueba se retiraron de la copia a petición del autor de "
+        "Polaris (`omit` en `polaris/ADOPTADO.txt`)"
     ),
     "lector_clinico.json": (
         "no corre: su prueba (`test_lector_clinico_binario`) ya está en rojo sin mutar, por los "

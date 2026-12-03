@@ -930,6 +930,8 @@ revisadas y fusionadas una a una. Nada se subió a ningún sitio. **Ningún camb
   herramienta copiada lo abre hoy).
 - **El clon** vive ahora en `C:\Users\tidus\polaris-clon`, con el envío desactivado; el anterior
   estaba en la carpeta temporal de otra sesión.
+  **Desde el 2026-12-02 ya no está** (§20): la próxima puesta al día será con la versión nueva
+  que publique el autor, en un clon nuevo.
 
 ### Errores
 
@@ -1295,3 +1297,33 @@ poco, y se hizo en una fase previa en serie y cuatro unidades. Ningún cambio en
   decisión.
 - **Ningún fichero de la copia cambia:** el modelo lo pone el registro que genera EMMA en su estado
   (`polaris.state_dir()`), no `polaris/tools/peripheries.json`.
+
+## 20. Retirado a petición del autor de Polaris (2026-12-02)
+
+El autor de Polaris pidió retirar de la copia, del historial de git y de los instaladores cuatro
+ficheros que no debían haberse publicado. Decisión del usuario: se retiran **exactamente esos
+cuatro**; el resto de la copia sigue con su licencia AGPL-3.0-or-later. Aquí no se cuenta qué
+contenían.
+
+- `tools/caso_publico.py`
+- `tests/test_caso_publico.py`
+- `tests/test_biomarcadores_vhio.py`
+- `tests/mutantes/biomarcadores.json`
+
+Cómo queda:
+- **`omit <ruta>` en `ADOPTADO.txt`** (`polaris_sync.py`): lo omitido no se copia aunque lo
+  arrastre el cierre de imports (`laminillas_ventanilla` importa `caso_publico`), `tests auto` o
+  una campaña de mutantes. `tests/test_polaris_copy.py` exige que no vuelva, ni a disco ni al
+  manifiesto. `caso_publico` figura en el bloque «NO copiado», así que `polaris_left_out.py`
+  cuadra.
+- **`laminillas_ventanilla.valida_args`** importa `caso_publico` dentro de un `try` y, sin él,
+  falla cerrado («no pude cargar el detector de accesiones»): no admite argumentos. No está en
+  `EMMA_USES`; no se toca la copia.
+- **`biomarcadores.py` se queda** (EMMA lo usa: `app/reports/labs.py`). Se pierde la prueba de
+  Polaris `test_biomarcadores_vhio.py` y la campaña `mutantes/biomarcadores.json`; las defensas de
+  EMMA sobre el lector (`tests/test_lab_readings.py`, mutantes `lab_readings.json`) no dependen de
+  ellas. La campaña `mutantes/caso_publico.json` sigue en la copia (es de Polaris) y queda
+  declarada como «no corre» en `scripts/polaris_tests.py`.
+- **El historial de git se reescribió** sin esos ficheros en todas las ramas y tags: cambió el
+  hash de todos los commits de EMMA. Los commits de Polaris citados aquí y en `ADOPTADO.txt` no
+  cambian.

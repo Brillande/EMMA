@@ -10,14 +10,14 @@ borrado con ella, y `<tmp del sistema>` lo que, aun así, cayó en el del sistem
 `python` y `python3` en el `PATH` apuntando al intérprete de
 arriba. Un rojo no se arregla tocando la copia: se explica en la columna «Causa».
 
-**115 verdes, 57 rojas y 19 saltadas** de 191.
+**114 verdes, 56 rojas y 19 saltadas** de 189.
 
 ## Por qué sale en rojo cada una
 
 | Clase | Rojas | Qué significa |
 |---|---|---|
 | Windows | 16 | la prueba o la herramienta piden algo de macOS o de Unix que Windows no tiene |
-| no copiado | 39 | falta un fichero del entorno de la autora que la copia no trae |
+| no copiado | 38 | falta un fichero del entorno de la autora que la copia no trae |
 | decisión de EMMA | 1 | consecuencia de una decisión declarada en `docs/polaris-divergencias.md` |
 | fuera de su casa | 1 | la prueba da por hecho que corre dentro del lazo de Polaris, en casa de su autora |
 | pegamento de EMMA | 0 | fallo real del adaptador de EMMA: se arregla en `backend/app/polaris/` |
@@ -34,7 +34,6 @@ arriba. Un rojo no se arregla tocando la copia: se explica en la columna «Causa
 | `test_bucles_colgados.py` | rojo | Windows: lanza un guion de shell (`zsh`) que no existe (WinError 2) | FileNotFoundError: [WinError 2] El sistema no puede encontrar el archivo especificado |
 | `test_capacidades.py` | rojo | no copiado: el catálogo de agentes de la autora (`.claude/agents/`) | ❌ revisar fallos |
 | `test_casa_estilo.py` | rojo | fuera de su casa: fuera de launchd (`XPC_SERVICE_NAME`/`BTP_LAZO` = `com.btp.*`) `salida` antepone el sello «origen: sesión local» a la alerta, que ya no es idéntica al texto crudo, y el aviso de «hay un borrador esperando» cuenta como entrega; 78 de 80 bien | ❌ revisar fallos |
-| `test_caso_publico.py` | rojo | no copiado: la marca `.espejo-publico`: la copia sale del espejo público, donde el léxico vetado llega reescrito, y sin la marca la prueba no se salta el caso que ya no tiene qué cazar | FAILED (failures=1) |
 | `test_cerebro_enlace.py` | rojo | Windows: crear un enlace simbólico pide un privilegio que el usuario no tiene (WinError 1314) | FAILED (errors=5) |
 | `test_clinico_guard.py` | rojo | no copiado: los ganchos de Claude Code de la autora (`.claude/hooks/`): sin `clinico_guard.py` todo sale denegado | VEREDICTO: 25 FALLOS |
 | `test_codigo_rojo_excepciones.py` | rojo | no copiado: `tools/config/` (excepciones de código rojo) | 🔴 CÓDIGO ROJO activado: Fred Hutch declara a {{TITULAR}} no elegible para la vacuna / alerta: espia (test) |
@@ -48,7 +47,7 @@ arriba. Un rojo no se arregla tocando la copia: se explica en la columna «Causa
 | `test_escalado_inteligencia.py` | rojo | no copiado: `.claude/rules/normas-que-se-me-olvidan.md`: la prueba lee una norma de las reglas de Claude Code de la autora, no una herramienta | FileNotFoundError: [Errno 2] No such file or directory: 'polaris\\.claude\\rules\\normas-que-se-me-olvidan.md' |
 | `test_f1_opus_supervision.py` | rojo | no copiado: los ganchos de Claude Code de la autora (`.claude/hooks/`) | - Agent/consejero-arquitectura en privileged debe PERMITIR |
 | `test_fichas.py` | rojo | no copiado: el catálogo cuenta las piezas del repositorio entero de Polaris (más de 200, con `hooks/` y guiones); la copia trae solo las herramientas adoptadas y sus pruebas | FAILED (failures=9, errors=1) |
-| `test_fuente_clinica.py` | rojo | Windows: crear un enlace simbólico pide un privilegio que el usuario no tiene (WinError 1314) | OSError: [WinError 1314] El cliente no dispone de un privilegio requerido: '<tmp>\\fuente_clinica_test_hhem3gow\\fuera.md' -> '<tmp>\\fuente_clinica_test_hhem3gow\\_PRIVADO_CLINICO\\enlace-afuera.md' |
+| `test_fuente_clinica.py` | rojo | Windows: crear un enlace simbólico pide un privilegio que el usuario no tiene (WinError 1314) | OSError: [WinError 1314] El cliente no dispone de un privilegio requerido: '<tmp>\\fuente_clinica_test_6q2vypx1\\fuera.md' -> '<tmp>\\fuente_clinica_test_6q2vypx1\\_PRIVADO_CLINICO\\enlace-afuera.md' |
 | `test_git_mutex_merge_fallido.py` | rojo | no copiado: `tools/githooks/reference-transaction` | FileNotFoundError: [Errno 2] No such file or directory: 'polaris\\tools\\githooks\\reference-transaction' |
 | `test_git_mutex_poda.py` | rojo | no copiado: `tools/btp_dispatcher.sh` | FileNotFoundError: [Errno 2] No such file or directory: 'polaris\\tools\\btp_dispatcher.sh' |
 | `test_healthcheck_cpu.py` | rojo | Windows: `os.getloadavg` no existe: `_cpu_ahora` no puede tomar la medida real | FAILED (failures=1) |
@@ -59,10 +58,10 @@ arriba. Un rojo no se arregla tocando la copia: se explica en la columna «Causa
 | `test_inventario_viejas_modelos.py` | rojo | Windows: `inventario` busca la fecha de cada pieza con la clave `tools\vieja.py` (`os.path.join`) y `git log --name-only` la da como `tools/vieja.py`: toda fecha sale «?» y `--viejas` no lista ninguna; 9 de 10 bien | FAILED (failures=1) |
 | `test_kickstart_bootstrap.py` | rojo | Windows: `os.getuid` no existe | AttributeError: module 'os' has no attribute 'getuid'. Did you mean: 'getpid'? |
 | `test_laminillas_jaulas_secretos.py` | rojo | Windows: el módulo `pwd` es de Unix | ModuleNotFoundError: No module named 'pwd' |
-| `test_lector_clinico_binario.py` | rojo | Windows: crear un enlace simbólico pide un privilegio que el usuario no tiene (WinError 1314) | OSError: [WinError 1314] El cliente no dispone de un privilegio requerido: '<tmp>\\btp-ventanilla-4x4ey67r\\fuera\\por-el-enlace.pdf' -> '<tmp>\\btp-ventanilla-4x4ey67r\\_PRIVADO_CLINICO\\enlace-bland |
+| `test_lector_clinico_binario.py` | rojo | Windows: crear un enlace simbólico pide un privilegio que el usuario no tiene (WinError 1314) | OSError: [WinError 1314] El cliente no dispone de un privilegio requerido: '<tmp>\\btp-ventanilla-keofofq4\\fuera\\por-el-enlace.pdf' -> '<tmp>\\btp-ventanilla-keofofq4\\_PRIVADO_CLINICO\\enlace-bland |
 | `test_lentes.py` | rojo | no copiado: los comités de la autora (`.claude/agents/`) | FAILED (failures=1) |
 | `test_llavero_mudo.py` | rojo | no copiado: `tools/hoy_compose.sh` | FAILED (failures=4, errors=1) |
-| `test_muro_fase0.py` | rojo | Windows: crear un enlace simbólico pide un privilegio que el usuario no tiene (WinError 1314) | OSError: [WinError 1314] El cliente no dispone de un privilegio requerido: '<estado>\\home/claudecode\\tools\\state\\healthcheck' -> '<tmp>\\tmpqg6xyk9i\\z' |
+| `test_muro_fase0.py` | rojo | Windows: crear un enlace simbólico pide un privilegio que el usuario no tiene (WinError 1314) | OSError: [WinError 1314] El cliente no dispone de un privilegio requerido: '<estado>\\home/claudecode\\tools\\state\\healthcheck' -> '<tmp>\\tmprjquzohb\\z' |
 | `test_muro_secreto_stdout.py` | rojo | no copiado: los ganchos de Claude Code de la autora (`.claude/hooks/`) | ❌ revisar |
 | `test_nonce_a4_blindado.py` | rojo | no copiado: `.claude/hooks/salida_guard.py`: sin el gancho fallan los cuatro «deja pasar» | test_nonce_a4_blindado: 4 fallos |
 | `test_presencia_cc.py` | rojo | no copiado: `.claude/settings.json` y los ganchos de Claude Code de la autora (`.claude/hooks/`); además, un enlace simbólico | FAILED (failures=3, errors=2, skipped=1) |
@@ -74,16 +73,16 @@ arriba. Un rojo no se arregla tocando la copia: se explica en la columna «Causa
 | `test_regla_en_accion.py` | rojo | no copiado: los ganchos de Claude Code de la autora (`.claude/hooks/`) | ❌ 41 fallo(s): git push recuerda que el repo no se sube; git push además pide confirmación; editar el hero recuerda el gate de copy; el hero se recuerda pero NO se bloquea; ruta clínica recuerda la ve |
 | `test_replay_gate.py` | rojo | no copiado: `.claude/hooks/gate_salida.py` | FAILED (errors=2) |
 | `test_replay_guard_json.py` | rojo | no copiado: `.claude/hooks/salida_guard.py` | replay_guard.HookRoto: polaris\.claude\hooks\salida_guard.py no se pudo ejecutar: C:\Users\tidus\AppData\Local\Programs\Python\Python312\python.exe: can't open file 'polaris\\.claude\\hooks\\salida_gu |
-| `test_replay_hook_roto.py` | rojo | no copiado: `.claude/hooks/clinico_guard.py`: sin el gancho real `comprueba` lo rechaza e `iniciar` sale con rc 2 sin escribir `rodaje.json`, que la prueba abre después; 3 de 5 bien antes de caer | FileNotFoundError: [Errno 2] No such file or directory: '<tmp>\\tmphh6eomr7\\rodaje.json' |
+| `test_replay_hook_roto.py` | rojo | no copiado: `.claude/hooks/clinico_guard.py`: sin el gancho real `comprueba` lo rechaza e `iniciar` sale con rc 2 sin escribir `rodaje.json`, que la prueba abre después; 3 de 5 bien antes de caer | FileNotFoundError: [Errno 2] No such file or directory: '<tmp>\\tmplr3pvj8a\\rodaje.json' |
 | `test_rodaje_hook_fijo.py` | rojo | Windows: `rodaje_muro` pide el gancho al commit con `git show <sha>:.claude\hooks\g.py` (`os.path.relpath`) y git solo entiende `/`: da rc 128, la comparación se salta y el árbol reciclado pasa por bueno; 12 de 13 bien | test_rodaje_hook_fijo: 1 fallos |
-| `test_rodaje_utc.py` | rojo | no copiado: `.claude/hooks/clinico_guard.py`: `iniciar` sale con rc 2 sin escribir `rodaje.json` | FileNotFoundError: [Errno 2] No such file or directory: '<tmp>\\rodaje-test-ze_96a31\\rodaje.json' |
+| `test_rodaje_utc.py` | rojo | no copiado: `.claude/hooks/clinico_guard.py`: `iniciar` sale con rc 2 sin escribir `rodaje.json` | FileNotFoundError: [Errno 2] No such file or directory: '<tmp>\\rodaje-test-_zw398ho\\rodaje.json' |
 | `test_saldo_aprende.py` | rojo | no copiado: `tools/run_agent.sh` | FileNotFoundError: [Errno 2] No such file or directory: 'polaris\\tools\\run_agent.sh' |
 | `test_seguimiento_objetivo_ned.py` | rojo | no copiado: `.claude/agents/asistente.md` | FileNotFoundError: [Errno 2] No such file or directory: 'polaris\\.claude\\agents\\asistente.md' |
 | `test_tools_no_sombrea_stdlib.py` | rojo | no copiado: `tools/correo_smtp.py` | FAILED (failures=1) |
 | `test_visor3d.py` | rojo | no copiado: `.claude/hooks/zonas_clinicas.py` | FileNotFoundError: [Errno 2] No such file or directory: 'polaris\\.claude\\hooks\\zonas_clinicas.py' |
 | `test_visor3d_cateter.py` | rojo | no copiado: `.claude/hooks/zonas_clinicas.py` | FileNotFoundError: [Errno 2] No such file or directory: 'polaris\\.claude\\hooks\\zonas_clinicas.py' |
 | `test_visor3d_colab.py` | rojo | Windows: una ruta de Windows con `\U` dentro de una cadena de código generado | SyntaxError: (unicode error) 'unicodeescape' codec can't decode bytes in position 2-3: truncated \UXXXXXXXX escape |
-| `test_web_lint.py` | rojo | no copiado: la marca `.espejo-publico` (como `test_caso_publico`): «ingeniera» es el léxico de marca ya reescrito y no hay qué cazar | FAILED (failures=1, skipped=5) |
+| `test_web_lint.py` | rojo | no copiado: la marca `.espejo-publico`: la copia sale del espejo público, donde el léxico vetado llega reescrito («ingeniera» es el léxico de marca ya reescrito), y no hay qué cazar | FAILED (failures=1, skipped=5) |
 | `test_audit_constelacion.py` | saltada |  | y la fuente de verdad (`00_FUENTE-DE-VERDAD/`), que no se publica |
 | `test_borde.py` | saltada |  | y `tools/identidad.local.json`: la lista de marcas del titular que el detector busca |
 | `test_centralita_cerebros.py` | saltada |  | ⏭️  SKIP: necesita `tools/nombres.local.json`: los nombres de terceros que se redactan |
@@ -112,7 +111,6 @@ arriba. Un rojo no se arregla tocando la copia: se explica en la columna «Causa
 | `test_biomarcadores_ggt_alias.py` | verde |  | OK |
 | `test_biomarcadores_hormonas.py` | verde |  | OK |
 | `test_biomarcadores_muestras.py` | verde |  | OK |
-| `test_biomarcadores_vhio.py` | verde |  | OK |
 | `test_caja.py` | verde |  | OK |
 | `test_canarios.py` | verde |  | OK |
 | `test_cascada_clinica.py` | verde |  | ⚠️ seguimiento: hilo nuevo SIN objetivo_ned (origen=cascada-clinica): «Re-validar: Radar de literatura (dianas, rutas) (tu historial cambió)». Complétalo; `seguimiento.py sin-ned` lista los que faltan |
@@ -218,3 +216,15 @@ arriba. Un rojo no se arregla tocando la copia: se explica en la columna «Causa
 | `test_visor3d_marcas.py` | verde |  | VERDE |
 | `test_visor3d_mascara_union.py` | verde |  | ✅ máscara del hígado: unión por defecto, la punta queda dentro, el islote fuera |
 | `test_visor3d_modelo_port.py` | verde |  | TODO VERDE |
+
+## Campañas de mutantes de Polaris
+
+Con el `mutantes.py` de Polaris, sobre otra copia temporal. Una campaña en rojo es un
+mutante que sobrevive o una campaña que no puede correr; la causa conocida, al lado.
+
+| Campaña | Resultado | Causa | Última línea |
+|---|---|---|---|
+| `biomarcadores_fecha.json` | verde |  | ✅ 2/2 mutantes cazados: cada defensa pone el test en rojo al quitarla. |
+| `caso_publico.json` | rojo | no corre: su herramienta y su prueba se retiraron de la copia a petición del autor de Polaris (`omit` en `polaris/ADOPTADO.txt`) | ValueError: no existe el objetivo polaris\tools/caso_publico.py |
+| `lector_clinico.json` | rojo | no corre: su prueba (`test_lector_clinico_binario`) ya está en rojo sin mutar, por los enlaces simbólicos de Windows | ❌ el test ya está ROJO sin mutar (❌ --a con un directorio de destino → RECHAZADO con mensaje, sin traceback): con un test roto la campaña no mide nada |
+| `soporte_cita.json` | verde |  | ✅ 17/17 mutantes cazados: cada defensa pone el test en rojo al quitarla. |

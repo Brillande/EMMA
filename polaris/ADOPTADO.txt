@@ -10,6 +10,7 @@
 #   test <fichero> una prueba pedida por su nombre: prueba algo copiado, pero `tests auto` no
 #                  la reconoce porque no nombra una herramienta `x.py` (polaris_sync.named_tests)
 #   fichas auto    la ficha de cada herramienta copiada (tools/fichas/, polaris_sync.cards_for)
+#   omit <ruta>    retirado de la copia: no se copia aunque lo arrastre otra entrada
 #
 # 2026-10-01: Polaris se republicó sin historia común con 7bf4725 (el commit copiado antes);
 # se pasa a e3b588d. Lo que cambió en lo copiado está en docs/polaris-divergencias.md.
@@ -169,6 +170,14 @@ data peripheries.json
 data normas.json
 data polaris_estado.checklist.json
 data orquestadores.json           # lo citan cost_guard y enruta_comite
+
+# 2026-12-02: retirado a petición del autor de Polaris (decisión del usuario). Aunque `tests auto`,
+# las campañas de mutantes o el cierre de imports los pidan, no se copian. No se cuenta aquí qué
+# contienen: docs/polaris-divergencias.md §20.
+omit tools/caso_publico.py
+omit tests/test_caso_publico.py
+omit tests/test_biomarcadores_vhio.py
+omit tests/mutantes/biomarcadores.json
 
 # NO copiado, por decisión del usuario (docs/polaris-divergencias.md §4, §15 y §18; los módulos
 # que lo leen quedan dormidos). Todo son comentarios: polaris_sync.py no lee nada de aquí abajo.
@@ -386,3 +395,6 @@ data orquestadores.json           # lo citan cost_guard y enruta_comite
 #   permiso_envio               permiso de un envío concreto: lee y escribe el Llavero de macOS
 #                               (`security`)
 #   ok_envio                    da ese permiso desde la consola: importa `permiso_envio`
+
+# [retirado a petición del autor; las entradas `omit` van antes del bloque, §20]
+#   caso_publico                retirada de la copia, con su prueba
