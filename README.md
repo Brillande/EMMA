@@ -133,6 +133,7 @@ la 0.1.5.
 | [0.1.6](https://github.com/Brillande/EMMA/releases/tag/v0.1.6) | En la interfaz en inglés, «Ground console» pasa a llamarse **«Earth console»**: selector de consola, menú de secciones, «Distance and nodes», «Predictions» y el asistente de voz, que sigue entendiendo «ground console». En castellano ya era «Consola de Tierra». La primera que llega por el actualizador |
 | [0.1.7](https://github.com/Brillande/EMMA/releases/tag/v0.1.7) | Arreglo de seguridad |
 | [0.1.8](https://github.com/Brillande/EMMA/releases/tag/v0.1.8) | La app conserva el idioma y las preferencias entre arranques |
+| [0.1.9](https://github.com/Brillande/EMMA/releases/tag/v0.1.9) | Retirados de la copia de Polaris, a petición de su autor, cuatro ficheros que no debían circular (`NOTICE`) |
 
 Publicar una versión para que el exe la vea (lo hace el responsable, nunca la aplicación):
 
